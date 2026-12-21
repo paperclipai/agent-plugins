@@ -173,6 +173,22 @@ observation and automated tests provide different evidence. Report what was
 actually tested and any limits of that evidence; if the real interface was not
 exercised, say so. A working isolated screen does not establish a working journey.
 
+## Keep pages instant by construction
+
+- Load independent page data in parallel; never block initial render behind a
+  two-hop settings or parent waterfall, a closed dialog or drawer query, or an
+  inactive tab's data.
+- Reuse shared query-option helpers across co-mounted surfaces so cache keys,
+  freshness windows, and live-update reconciliation never drift. Keep previous
+  data visible during filter and tab transitions instead of flashing full-page
+  skeletons.
+- Request lean list or summary projections for tables, sidebars, pickers, and
+  autocomplete menus; paginate or progressively reveal large collections; pass
+  display-matched thumbnail sizes on avatars and images; and set `preload="none"`
+  on non-playing video previews.
+- Stop any UI polling as soon as work reaches a terminal state or the tab goes
+  to the background.
+
 Before handing off, ask: **What can I remove, reuse, align, move into context, or
 actually try to make this easier for the person using it?** Fix those concrete
 issues within scope. Keep the handoff focused on the user-visible change and
