@@ -107,6 +107,17 @@ without new cards, warnings, or decisions for the user.
 - Favor compact, aligned rows and a clear hierarchy. Use consistent row heights,
   control sizes, carets, baseline alignment, and tree indentation. Add breathing
   room between fields and the footer. Avoid gratuitous borders and separators.
+- Maintain deliberate spacing and clean alignment between every neighboring
+  element. Align edges, baselines, and columns with their neighbors using the
+  product's spacing scale. Never allow elements to touch accidentally or crowd
+  without separation (for example, a badge or pill touching the row above it,
+  wrapped chips colliding vertically, or controls pressing against borders or
+  adjacent columns).
+- Keep all text, badges, and controls contained within their bounds. Prevent
+  text or inline elements from overflowing their container, clipping awkwardly,
+  or running into neighboring actions by setting proper wrapping, truncation,
+  `min-w-0` flex constraints, and container padding — including under long
+  content and narrower widths.
 - Put the primary action on the right. In setup footers, keep Save & exit or
   Back/Cancel on the left in the same aligned row; related secondary actions sit
   beside the primary. Each step owns its whole footer, including conditional
@@ -164,10 +175,14 @@ the approved design to match an inferior implementation. Remove or update obsole
 stories that create confusion.
 
 After implementation, start at the real entry point and walk through to a useful
-result. Inspect every visible sentence and watch each transition. Exercise the
-relevant alternate states and verify the result persists or can be used next.
-Check keyboard and touch interaction where relevant, recovery from errors, and
-whether the next useful action is clear. Separate functional success from
+result. Inspect every visible sentence and watch each transition. Visually check
+alignment, spacing, and containment across default, long-content, and narrower
+views: confirm elements align cleanly with their neighbors, have adequate
+breathing room without accidentally touching (such as a badge touching the row
+above it), and never let text or controls overflow their containers. Exercise
+the relevant alternate states and verify the result persists or can be used
+next. Check keyboard and touch interaction where relevant, recovery from errors,
+and whether the next useful action is clear. Separate functional success from
 experience quality: a saved result can still come from a confusing flow. Browser
 observation and automated tests provide different evidence. Report what was
 actually tested and any limits of that evidence; if the real interface was not
